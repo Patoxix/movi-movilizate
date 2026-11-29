@@ -28,7 +28,7 @@
 ## Pendientes de esta versión
 
 - Pasar las preguntas y opciones definitivas de la encuesta (hoy hay 6 provisionales en `data/encuesta.js`).
-- Crear un Google Forms del grupo con esas mismas preguntas, sin recolección de correos, y pasar su enlace y los códigos `entry.` de cada pregunta para conectarlo. Mientras no esté conectado, la encuesta funciona en «modo de prueba» y no guarda respuestas.
+- Encuesta conectada a un Google Forms (cuenta fuafua380@gmail.com), sin recolección de correos. Si se cambian preguntas u opciones en `data/encuesta.js`, hay que cambiarlas igual en el Forms y actualizar los `entry.` (o pedir que se regenere). El conteo está en Forms > Respuestas.
 - Pasar capturas de publicaciones para cargarlas en `data/publicaciones.js` (con enlace a la original).
 - Verificar el nombre exacto de COPESS en su perfil.
 - Revisar las respuestas de Chasqui con el grupo, sobre todo la de sanciones.

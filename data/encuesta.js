@@ -30,8 +30,15 @@ window.ENCUESTA = {
   intro: "Es breve (unos 2 minutos), anónima y voluntaria. No pedimos tu nombre ni tu correo. Los resultados se publicarán de forma agregada.",
   destino: {
     tipo: "google-forms",
-    url: "",
-    campos: {}
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSc_z6vVbxjgtbxdRXSqr0KawIrbV6tTAtR66Peg_p3VZAZ8KQ/formResponse",
+    campos: {
+      conoce: "entry.46918998",
+      informa: "entry.620895974",
+      apoya: "entry.1574739134",
+      participo: "entry.1652133635",
+      porque: "entry.2063830275",
+      mas: "entry.1544822637"
+    }
   },
   preguntas: [
     {
