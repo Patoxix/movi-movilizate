@@ -17,6 +17,10 @@
   window.MOVI_PAGINAS = PAGINAS;
 
   var actual = document.body.getAttribute("data-pagina");
+  var I = window.MOVI_I18N || { t: function (k, es) { return es; }, lang: function () { return "es"; }, selector: function () { return document.createElement("span"); }, bloques: function () {} };
+  var t = I.t;
+  var esQu = I.lang() === "qu";
+  I.bloques();
 
   function el(tag, clase, texto) {
     var n = document.createElement(tag);
@@ -48,27 +52,29 @@
     var caja = el("div", "modal-caja");
     var cerrar = el("button", "modal-cerrar");
     cerrar.type = "button";
-    cerrar.setAttribute("aria-label", "Cerrar el aviso y entrar a la página");
-    cerrar.innerHTML = '<span class="modal-cerrar-texto">Cerrar</span><span aria-hidden="true">×</span>';
+    cerrar.setAttribute("aria-label", t("aviso.cerrar.aria", "Cerrar el aviso y entrar a la página"));
+    cerrar.innerHTML = '<span class="modal-cerrar-texto">' + t("aviso.cerrar", "Cerrar") + '</span><span aria-hidden="true">×</span>';
     cerrar.addEventListener("click", cerrarAviso);
     caja.appendChild(cerrar);
-    caja.appendChild(el("p", "aviso-etiqueta", "Aviso importante"));
-    var h = el("h2", "aviso-titulo", "Antes de entrar");
+    var selA = I.selector("idioma-aviso");
+    caja.appendChild(selA);
+    caja.appendChild(el("p", "aviso-etiqueta", t("aviso.etiqueta", "Aviso importante")));
+    var h = el("h2", "aviso-titulo", t("aviso.titulo", "Antes de entrar"));
     h.id = "aviso-titulo";
     h.tabIndex = -1;
     h.setAttribute("data-foco", "");
     caja.appendChild(h);
-    caja.appendChild(el("p", "aviso-parrafo", "Este sitio es un proyecto académico del curso Información y Cultura Digital (PUCP, 2026-2). No es un medio oficial de la universidad ni de la Federación de Estudiantes."));
-    caja.appendChild(el("p", "aviso-parrafo", "A continuación te invitamos a responder una breve encuesta, anónima y voluntaria, para conocer qué tan informadas están las personas sobre este tema. No pedimos tu nombre ni tu correo."));
+    caja.appendChild(el("p", "aviso-parrafo", t("aviso.p1", "Este sitio es un proyecto académico del curso Información y Cultura Digital (PUCP, 2026-2). No es un medio oficial de la universidad ni de la Federación de Estudiantes.")));
+    caja.appendChild(el("p", "aviso-parrafo", t("aviso.p2", "A continuación te invitamos a responder una breve encuesta, anónima y voluntaria, para conocer qué tan informadas están las personas sobre este tema. No pedimos tu nombre ni tu correo.")));
     var acciones = el("div", "aviso-acciones");
-    var enc = el("button", "boton boton-oscuro", "Responder la encuesta");
+    var enc = el("button", "boton boton-oscuro", t("aviso.boton", "Responder la encuesta"));
     enc.type = "button";
     enc.addEventListener("click", function () {
       if (window.MOVI_ENCUESTA) window.MOVI_ENCUESTA.abrir({ desdeAviso: true, alTerminar: cerrarAviso });
     });
     acciones.appendChild(enc);
     caja.appendChild(acciones);
-    caja.appendChild(el("p", "aviso-pie", "Para ver la página, responde la encuesta o cierra este aviso con la ×."));
+    caja.appendChild(el("p", "aviso-pie", t("aviso.pie", "Para ver la página, responde la encuesta o cierra este aviso con la ×.")));
     aviso.appendChild(caja);
   }
 
@@ -90,12 +96,15 @@
   var hamb = el("button", "hamb");
   hamb.type = "button";
   hamb.id = "hamb";
-  hamb.setAttribute("aria-label", "Abrir menú");
+  hamb.setAttribute("aria-label", t("menu.abrir", "Abrir menú"));
   hamb.setAttribute("aria-expanded", "false");
   hamb.setAttribute("aria-controls", "panel");
   hamb.appendChild(el("span", "hamb-rayas"));
   hamb.firstChild.setAttribute("aria-hidden", "true");
-  cfila.appendChild(hamb);
+  var derecha = el("div", "cabecera-der");
+  derecha.appendChild(I.selector("idioma-cab"));
+  derecha.appendChild(hamb);
+  cfila.appendChild(derecha);
   cab.appendChild(cfila);
 
   var ancla = document.querySelector(".saltar");
@@ -112,7 +121,7 @@
   pcab.appendChild(el("p", null, "Movilízate"));
   var pcerrar = el("button", "panel-cerrar", "×");
   pcerrar.type = "button";
-  pcerrar.setAttribute("aria-label", "Cerrar menú");
+  pcerrar.setAttribute("aria-label", t("menu.cerrar", "Cerrar menú"));
   pcab.appendChild(pcerrar);
   panel.appendChild(pcab);
   var ul = el("ul");
@@ -121,8 +130,8 @@
     var a = el("a");
     a.href = p.href;
     if (p.id === actual) a.setAttribute("aria-current", "page");
-    a.appendChild(el("strong", null, p.titulo));
-    a.appendChild(el("span", null, p.desc));
+    a.appendChild(el("strong", null, t("nav." + p.id + ".t", p.titulo)));
+    a.appendChild(el("span", null, t("nav." + p.id + ".d", p.desc)));
     li.appendChild(a);
     ul.appendChild(li);
   });
@@ -135,7 +144,7 @@
     telon.classList.add("abierto");
     document.body.classList.add("menu-abierto");
     hamb.setAttribute("aria-expanded", "true");
-    hamb.setAttribute("aria-label", "Cerrar menú");
+    hamb.setAttribute("aria-label", t("menu.cerrar", "Cerrar menú"));
     var pri = panel.querySelector("a");
     if (pri) setTimeout(function () { pri.focus(); }, 30);
   }
@@ -144,7 +153,7 @@
     telon.classList.remove("abierto");
     document.body.classList.remove("menu-abierto");
     hamb.setAttribute("aria-expanded", "false");
-    hamb.setAttribute("aria-label", "Abrir menú");
+    hamb.setAttribute("aria-label", t("menu.abrir", "Abrir menú"));
     if (devolverFoco) hamb.focus();
   }
   hamb.addEventListener("click", function () {
@@ -172,19 +181,19 @@
   var main = document.getElementById("contenido");
   if (main && i >= 0) {
     var pager = el("nav", "contenedor pager");
-    pager.setAttribute("aria-label", "Otras páginas");
+    pager.setAttribute("aria-label", t("pager.aria", "Otras páginas"));
     if (i > 0) {
       var a1 = el("a");
       a1.href = orden[i - 1].href;
-      a1.appendChild(el("small", null, "← Anterior"));
-      a1.appendChild(el("strong", null, orden[i - 1].titulo));
+      a1.appendChild(el("small", null, t("pager.ant", "← Anterior")));
+      a1.appendChild(el("strong", null, t("nav." + orden[i - 1].id + ".t", orden[i - 1].titulo)));
       pager.appendChild(a1);
     }
     if (i < orden.length - 1) {
       var a2 = el("a", "sig");
       a2.href = orden[i + 1].href;
-      a2.appendChild(el("small", null, "Siguiente →"));
-      a2.appendChild(el("strong", null, orden[i + 1].titulo));
+      a2.appendChild(el("small", null, t("pager.sig", "Siguiente →")));
+      a2.appendChild(el("strong", null, t("nav." + orden[i + 1].id + ".t", orden[i + 1].titulo)));
       pager.appendChild(a2);
     }
     main.appendChild(pager);
@@ -202,14 +211,25 @@
   pm.appendChild(plogo);
   pm.appendChild(document.createTextNode("Movilízate"));
   pc.appendChild(pm);
-  pc.appendChild(el("p", null, "Proyecto del curso Información y Cultura Digital (1INT38), PUCP, semestre 2026-2. No es un medio oficial de la PUCP ni de la Federación de Estudiantes, y no usa sus logotipos."));
+  pc.appendChild(el("p", null, t("pie.p1", "Proyecto del curso Información y Cultura Digital (1INT38), PUCP, semestre 2026-2. No es un medio oficial de la PUCP ni de la Federación de Estudiantes, y no usa sus logotipos.")));
+  var pcontacto = el("p");
+  pcontacto.appendChild(document.createTextNode("Contacto: "));
+  var pmail = el("a", null, "contacto@movilizatepucp.site");
+  pmail.href = "mailto:contacto@movilizatepucp.site";
+  pcontacto.appendChild(pmail);
+  pc.appendChild(pcontacto);
   var pp = el("p");
-  pp.appendChild(document.createTextNode("Este sitio no usa cookies ni analítica. "));
-  var pl = el("a", null, "Más sobre privacidad");
+  pp.appendChild(document.createTextNode(t("pie.cookies", "Este sitio no usa cookies ni analítica. ")));
+  var pl = el("a", null, t("pie.privacidad", "Más sobre privacidad"));
   pl.href = "privacidad.html";
   pp.appendChild(pl);
   pp.appendChild(document.createTextNode("."));
   pc.appendChild(pp);
+  if (esQu) {
+    var nota = el("p", "nota-revision", "Traducción al quechua en revisión. Si ves un error, escríbenos a contacto@movilizatepucp.site.");
+    nota.setAttribute("lang", "es");
+    pc.appendChild(nota);
+  }
   pie.appendChild(pc);
   var scripts = document.querySelector("body > script");
   document.body.insertBefore(pie, scripts);

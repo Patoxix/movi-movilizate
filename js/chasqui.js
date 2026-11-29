@@ -5,6 +5,11 @@
   var D = window.CHASQUI;
   if (!D || !D.preguntas || !D.preguntas.length) return;
 
+  var I = window.MOVI_I18N || { t: function (k, es) { return es; }, lang: function () { return "es"; }, selector: function () { return document.createElement("span"); } };
+  var t = I.t;
+  var qu = I.lang() === "qu";
+  var DQ = (qu && D.qu) || {};
+
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, clase, texto) {
@@ -39,19 +44,26 @@
     '</svg>';
 
   function normal(s) {
-    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ' ]+/g, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
   }
+  // Abreviaturas y escritura rápida: q → que, xq → por que, tb → tambien, etc.
+  var ABREV = { q: "que", k: "que", ke: "que", xq: "por que", pq: "por que", porq: "por que", porque: "por que", tmb: "tambien", tb: "tambien", tbn: "tambien", pa: "para", pq_: "por que", x: "por", d: "de", ps: "pues", pls: "por favor", porfa: "por favor", xfa: "por favor", xfavor: "por favor", dnd: "donde", dnde: "donde", cmo: "como", cm: "como", cuando: "cuando", cndo: "cuando", info: "informacion", gracias: "gracias", grax: "gracias", grcs: "gracias", thx: "gracias", ntp: "no te preocupes", salu2: "saludos" };
+  function simple(s) {
+    var n = normal(s).split(" ").map(function (w) { return ABREV[w] !== undefined ? ABREV[w] : w; }).join(" ");
+    return n.replace(/(.)\1{2,}/g, "$1$1").replace(/\s+/g, " ").trim();   // holaaaa → holaa
+  }
+  function colapsar(n) { return n.replace(/(.)\1+/g, "$1"); }              // holaa → hola
 
   var raiz = el("div", "chasqui");
   raiz.id = "chasqui";
 
   var nube = el("div", "chasqui-nube");
   nube.hidden = true;
-  var nubeTexto = el("button", "chasqui-nube-texto", D.saludo);
+  var nubeTexto = el("button", "chasqui-nube-texto", t("ch.saludo", D.saludo));
   nubeTexto.type = "button";
   var nubeCerrar = el("button", "chasqui-nube-cerrar", "×");
   nubeCerrar.type = "button";
-  nubeCerrar.setAttribute("aria-label", "Cerrar el mensaje de Chasqui");
+  nubeCerrar.setAttribute("aria-label", t("ch.nube.cerrar", "Cerrar el mensaje de Chasqui"));
   nube.appendChild(nubeTexto);
   nube.appendChild(nubeCerrar);
 
@@ -59,18 +71,18 @@
   panel.id = "chasqui-panel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Chasqui, preguntas frecuentes");
+  panel.setAttribute("aria-label", t("ch.titulo.aria", "Chasqui, preguntas frecuentes"));
   var cab = el("div", "chasqui-cab");
   var avatar = el("div", "avatar");
   avatar.innerHTML = ROBOT;
   cab.appendChild(avatar);
   var titulos = el("div");
   titulos.appendChild(el("strong", null, "Chasqui"));
-  titulos.appendChild(el("span", null, "Preguntas frecuentes del grupo"));
+  titulos.appendChild(el("span", null, t("ch.subtitulo", "Preguntas frecuentes del grupo")));
   cab.appendChild(titulos);
   var cerrar = el("button", "cerrar", "×");
   cerrar.type = "button";
-  cerrar.setAttribute("aria-label", "Cerrar el chat");
+  cerrar.setAttribute("aria-label", t("ch.cerrar", "Cerrar el chat"));
   cab.appendChild(cerrar);
   panel.appendChild(cab);
 
@@ -82,19 +94,28 @@
   var form = el("form", "chasqui-form");
   var campo = el("input");
   campo.type = "text";
-  campo.placeholder = "Escribe tu pregunta…";
-  campo.setAttribute("aria-label", "Escribe tu pregunta");
+  campo.placeholder = t("ch.placeholder", "Escribe tu pregunta…");
+  campo.setAttribute("aria-label", t("ch.placeholder", "Escribe tu pregunta"));
   campo.autocomplete = "off";
   campo.maxLength = 160;
-  var enviar = el("button", null, "Enviar");
+  var enviar = el("button", null, t("ch.enviar", "Enviar"));
   enviar.type = "submit";
   form.appendChild(campo);
   form.appendChild(enviar);
   panel.appendChild(form);
+  var pieChat = el("div", "chasqui-idioma");
+  pieChat.appendChild(el("span", null, t("ch.idioma", "Idioma:")));
+  pieChat.appendChild(I.selector());
+  panel.appendChild(pieChat);
+  if (qu) {
+    var notaQ = el("p", "chasqui-nota", "Traducción al quechua en revisión. Las respuestas con datos siguen en español.");
+    notaQ.setAttribute("lang", "es");
+    panel.appendChild(notaQ);
+  }
 
   var boton = el("button", "chasqui-boton");
   boton.type = "button";
-  boton.setAttribute("aria-label", "Abrir el chat con Chasqui");
+  boton.setAttribute("aria-label", t("ch.abrir", "Abrir el chat con Chasqui"));
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "chasqui-panel");
   boton.innerHTML = ROBOT;
@@ -119,14 +140,14 @@
   }
   function mensajeBot(p) {
     var m = el("div", "msg msg-bot");
-    (Array.isArray(p.respuesta) ? p.respuesta : [p.texto || ""]).forEach(function (par) {
+    (qu && p.respuesta_qu ? p.respuesta_qu : (Array.isArray(p.respuesta) ? p.respuesta : [p.texto || ""])).forEach(function (par) {
       m.appendChild(el("p", null, par));
     });
     if (p.fuentes && p.fuentes.length) {
       var ul = el("ul", "msg-fuentes");
       p.fuentes.forEach(function (s) {
         var li = el("li");
-        li.appendChild(document.createTextNode("Fuente: "));
+        li.appendChild(document.createTextNode(t("ch.fuente", "Fuente: ")));
         var a = el("a", null, s.medio + ", «" + s.titulo + "»");
         a.href = s.url;
         a.target = "_blank";
@@ -146,12 +167,14 @@
   }
   function textoBot(texto) { mensajeBot({ respuesta: [texto] }); }
 
+  function nombre(p) { return qu && p.pregunta_qu ? p.pregunta_qu : p.pregunta; }
+
   function sugerir(lista) {
     quitarSugerencias();
     if (!lista.length) return;
     var caja = el("div", "sugerencias");
     lista.forEach(function (p) {
-      var b = el("button", null, p.pregunta);
+      var b = el("button", null, nombre(p));
       b.type = "button";
       b.addEventListener("click", function () { preguntar(p); });
       caja.appendChild(b);
@@ -178,7 +201,7 @@
   }
 
   function preguntar(p) {
-    mensajeYo(p.pregunta);
+    mensajeYo(nombre(p));
     preguntadas[p.id] = true;
     responderCon(function () {
       mensajeBot(p);
@@ -187,26 +210,76 @@
   }
 
   function buscar(texto) {
-    var t = " " + normal(texto) + " ";
+    var base = simple(texto);
+    var t0 = " " + base + " ";
+    var palabras = base.split(" ");
     var mejor = null, puntos = 0;
     D.preguntas.forEach(function (p) {
       var s = 0;
       (p.claves || []).forEach(function (c) {
         var cn = normal(c);
-        if (cn && t.indexOf(cn.indexOf(" ") > -1 ? cn : " " + cn) > -1) s += cn.indexOf(" ") > -1 ? 3 : 2;
+        if (!cn) return;
+        if (cn.indexOf(" ") > -1) { if (t0.indexOf(" " + cn + " ") > -1 || t0.indexOf(" " + cn) > -1) s += 3; return; }
+        var hit = t0.indexOf(" " + cn + " ") > -1;
+        if (!hit && cn.length >= 5) {
+          // tolerancia: sanciono/sancionarme ↔ sancion, pensiones ↔ pension
+          hit = palabras.some(function (w) { return w.length >= 5 && (w.indexOf(cn) === 0 || cn.indexOf(w) === 0); });
+        }
+        if (hit) s += 2;
       });
-      normal(p.pregunta).split(" ").forEach(function (w) {
-        if (w.length > 4 && t.indexOf(" " + w) > -1) s += 1;
+      var textoP = normal(p.pregunta) + " " + normal(p.pregunta_qu || "");
+      textoP.split(" ").forEach(function (w) {
+        if (w.length > 4 && t0.indexOf(" " + w) > -1) s += 1;
       });
       if (s > puntos) { puntos = s; mejor = p; }
     });
     return puntos >= 2 ? mejor : null;
   }
 
+  /* ---------- Conversación: saludos, cortesías y preguntas sobre Chasqui ---------- */
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  function charla(texto) {
+    var n = simple(texto), c = colapsar(n);
+    if (!n) return null;
+    var ayuda = "¿en qué puedo ayudarte?";
+    // Quechua: se responde en espejo
+    if (/^(rimaykullayki|rimaykullaykichis|napaykullayki|napaykullaykichis|rimaykuyki)\b/.test(n)) return qu ? "¡Rimaykullayki! ¿Imaynatan yanapayman?" : "¡Rimaykullayki! ¿En qué puedo ayudarte?";
+    if (/^(allillanchu|allillanmi|allillanchus)\b/.test(n)) return qu ? "¡Allillanmi! ¿Qamrí?" : "¡Allillanmi! ¿Y tú?";
+    if (/^allin (p ?unchay|tuta|chisi)/.test(n)) return cap(n.replace(/p unchay/, "p'unchay")) + (qu ? ". ¿Imaynatan yanapayman?" : ". ¿En qué puedo ayudarte?");
+    // Saludos del español: se devuelve el mismo saludo
+    var m;
+    if ((m = /^(buenos dias|buen dia|buenas tardes|buenas noches|buenas|buenos)\b/.exec(c))) {
+      var mapa = { "buenos dias": "Buenos días", "buen dia": "Buen día", "buenas tardes": "Buenas tardes", "buenas noches": "Buenas noches", "buenas": "Buenas", "buenos": "Buenos días" };
+      return mapa[m[1]] + (qu ? ". ¿Imaynatan yanapayman?" : ", " + ayuda);
+    }
+    if ((m = /^(hola|ola|holi|holis|holas|hello|hi|hey|ey|alo|wenas|saludos)\b/.exec(c))) {
+      var dic = { hola: "Hola", ola: "Hola", holi: "Holi", holis: "Holis", holas: "Hola", hello: "Hello", hi: "Hi", hey: "Hey", ey: "Ey", alo: "Aló", wenas: "Buenas", saludos: "Saludos" };
+      return dic[m[1]] + (qu ? ". ¿Imaynatan yanapayman?" : ", " + ayuda);
+    }
+    if (/^(que tal|como va|como andas|que onda|que hubo)( |$)/.test(c) && c.split(" ").length <= 4) return qu ? "Allinmi. ¿Qamrí? ¿Imaynatan yanapayman?" : "¡Todo bien! ¿Y tú? ¿En qué puedo ayudarte?";
+    // ¿Qué eres? ¿IA o persona?
+    if (/(eres|sos|eres tu|eres una|eres un|ere) (una |un )?(ia|i a|ai|inteligencia artificial|bot|robot|chatbot|persona|humano|humana|real|programa|maquina|gpt|chatgpt|claude)/.test(c) ||
+        /(hablo con|estoy hablando con|hablando con) (una |un )?(persona|humano|bot|ia|robot|maquina)/.test(c) ||
+        /(quien eres|que eres|quien sos|como te llamas|cual es tu nombre|tu nombre|quien te hizo|quien te creo|quien te programo)/.test(c)) {
+      return "Soy Chasqui, el asistente de preguntas frecuentes de Movilízate. Respondo con textos que escribió el grupo.";
+    }
+    if (/(como estas|como esta|que haces|como te va|todo bien|como te sientes|estas bien)/.test(c)) return qu ? "Allinmi, solpayki. ¿Imaynatan yanapayman?" : "Bien, gracias por preguntar. ¿En qué puedo ayudarte?";
+    if (/(que puedes hacer|que sabes|que haces|para que sirves|en que me ayudas|en que puedes ayudar|ayuda|ayudame|me ayudas|necesito ayuda|como funcionas|como funciona|que preguntas)/.test(c)) {
+      return "Puedo contarte qué pasó en la PUCP, cuáles son las dos versiones, cómo participar y de dónde sale cada dato. Escribe tu pregunta o elige una de las sugerencias.";
+    }
+    if (/^(gracias|muchas gracias|mil gracias|gracias por todo|te agradezco|agradecido|agradecida|solpayki|sulpayki|yusulpayki|yusulpaiki|grax)( |$)/.test(n)) return /(solpayki|sulpayki|yusulpayki|yusulpaiki)/.test(n) ? "Hinallatapas." : (qu ? "Hinallatapas. ¿Huk tapunaykiraqchu?" : "De nada. Si tienes otra pregunta, aquí estoy.");
+    if (/^(chau|chao|adios|hasta luego|hasta pronto|nos vemos|bye|me voy|hasta mañana|hasta manana|tupananchiskama|tinkunanchiskama|paqarinkama|huq ratukama)( |$)/.test(n)) return /(tupananchiskama|tinkunanchiskama|paqarinkama|huq ratukama)/.test(n) ? "¡Tupananchiskama!" : (qu ? "Tupananchiskama." : "¡Hasta pronto! Aquí estaré si necesitas algo más.");
+    if (/^(ok|okey|okay|vale|listo|entendido|perfecto|genial|bien|bueno|claro|dale|ya|ya pues|ah ok|entiendo|aja|ajá)( |$)/.test(c) && c.split(" ").length <= 3) return qu ? "Allinmi. Huk tapunaykiraqchu?" : "Perfecto. Si tienes otra pregunta, aquí estoy.";
+    if (/^(jaja|jajaja|jeje|jejeje|haha|lol|xd|jiji)/.test(c)) return qu ? "Allinmi. ¿Imatan yachayta munanki?" : "Jaja. ¿Qué quieres saber del caso?";
+    if (/^(si|no|tal vez|quiza|quizas|ni idea)$/.test(c)) return qu ? "¿Imatan yachayta munanki?" : "Cuéntame, ¿qué quieres saber del caso?";
+    if (/(te quiero|eres genial|eres bueno|buen trabajo|que bien|me gustas|te amo|eres lindo)/.test(c)) return "Gracias. Lo escribió el grupo con cariño. ¿Qué más quieres saber?";
+    return null;
+  }
+
   function iniciar() {
     if (iniciado) return;
     iniciado = true;
-    textoBot(D.bienvenida);
+    textoBot(DQ.bienvenida || D.bienvenida);
     sugerir(D.preguntas.slice(0, 6));
   }
 
@@ -215,14 +288,14 @@
     guardar("movi-nube", "1");
     panel.hidden = false;
     boton.setAttribute("aria-expanded", "true");
-    boton.setAttribute("aria-label", "Cerrar el chat con Chasqui");
+    boton.setAttribute("aria-label", t("ch.cerrar", "Cerrar el chat con Chasqui"));
     iniciar();
     setTimeout(function () { campo.focus(); }, 30);
   }
   function cerrarChat() {
     panel.hidden = true;
     boton.setAttribute("aria-expanded", "false");
-    boton.setAttribute("aria-label", "Abrir el chat con Chasqui");
+    boton.setAttribute("aria-label", t("ch.abrir", "Abrir el chat con Chasqui"));
     boton.focus();
   }
 
@@ -239,19 +312,29 @@
     if (!texto) return;
     campo.value = "";
     mensajeYo(texto);
+    var conv = charla(texto);
     var p = buscar(texto);
+    if (conv && p && simple(texto).split(" ").length > 3) conv = null;   // «hola, ¿qué pasó el 18?» → responde la pregunta
+    if (conv) p = null;
     responderCon(function () {
-      if (p) {
+      if (conv) {
+        textoBot(conv);
+        sugerir(pendientes(5));
+      } else if (p) {
         preguntadas[p.id] = true;
         mensajeBot(p);
         sugerir(pendientes(5, p));
       } else {
-        textoBot(D.sinRespuesta);
+        textoBot(DQ.sinRespuesta || D.sinRespuesta);
         sugerir(pendientes(5));
       }
     });
   });
 
+  if (leer("movi-chat-abierto") === "1") {
+    try { sessionStorage.removeItem("movi-chat-abierto"); } catch (e) {}
+    abrir();
+  }
   if (leer("movi-nube") !== "1") {
     setTimeout(function () { if (panel.hidden && leer("movi-nube") !== "1") nube.hidden = false; }, reducido ? 800 : 2500);
   }

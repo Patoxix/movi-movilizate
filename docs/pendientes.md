@@ -11,11 +11,9 @@
 | Reflexión escrita (800–1000 palabras + bibliografía) | Pendiente | Se entrega en Paideia, no va en la página |
 | Autoevaluación (rúbrica adjunta) | Pendiente | Llegó sin el adjunto |
 
-## Datos por confirmar
+## Datos por documentar (opcional)
 
-- Fechas exactas de la toma del rectorado en mayo.
-- Fecha en que se notificaron los procesos disciplinarios.
-- Fuente para el 20 de noviembre.
+- Publicaciones de Instagram que respalden la toma del 13 de mayo, los procesos de octubre y el 20 de noviembre (hoy el texto dice «según el registro del grupo»).
 - Canales y próximas convocatorias para la sección «Muévete PUCP».
 
 ## Cambios de la versión 2 (23 nov)
@@ -33,5 +31,12 @@
 - Crear un Google Forms del grupo con esas mismas preguntas, sin recolección de correos, y pasar su enlace y los códigos `entry.` de cada pregunta para conectarlo. Mientras no esté conectado, la encuesta funciona en «modo de prueba» y no guarda respuestas.
 - Pasar capturas de publicaciones para cargarlas en `data/publicaciones.js` (con enlace a la original).
 - Verificar el nombre exacto de COPESS en su perfil.
-- Definir un medio de contacto para correcciones (se menciona en «El proyecto»).
 - Revisar las respuestas de Chasqui con el grupo, sobre todo la de sanciones.
+
+## Versión 3 (29 nov)
+
+- Dominio: https://movilizatepucp.site. Contacto: contacto@movilizatepucp.site.
+- Chasqui conversador: responde saludos igual que se los escriben, agradecimientos, despedidas y «¿eres una IA?» (responde que es Chasqui, el asistente de preguntas frecuentes). Entiende preguntas sin «¿», sin tildes y con abreviaturas.
+- Quechua (Runasimi, variedad Cusco-Collao): selector Español/Runasimi en la cabecera, el aviso y el chat. Traducidos: aviso, encuesta, menú, Chasqui (interfaz, saludos, nombres de preguntas y 4 respuestas) y un resumen del manifiesto. El resto de páginas sigue en español.
+- La traducción es un BORRADOR sin revisar: hace falta que una persona que hable quechua la revise (`data/qu.js`, `data/chasqui-qu.js`, `texto_qu` y `opciones_qu` en `data/encuesta.js`). Mientras tanto el sitio avisa «Traducción al quechua en revisión».
+- Si cambian las preguntas de la encuesta, hay que traducirlas de nuevo.

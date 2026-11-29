@@ -10,6 +10,11 @@
     if (texto) n.textContent = texto;
     return n;
   }
+  var I = window.MOVI_I18N || { t: function (k, es, v) { if (v) Object.keys(v).forEach(function (x) { es = es.split("{" + x + "}").join(v[x]); }); return es; }, lang: function () { return "es"; } };
+  var t = I.t;
+  var qu = I.lang() === "qu";
+  function textoQ(q) { return qu && q.texto_qu ? q.texto_qu : q.texto; }
+  function opcionQ(q, i) { return qu && q.opciones_qu && q.opciones_qu[i] ? q.opciones_qu[i] : q.opciones[i]; }
   function leerLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function guardarLocal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -40,11 +45,10 @@
 
   function cabecera(titulo, progreso) {
     var cab = el("div", "enc-cab");
-    var t = el("p", "enc-etiqueta", "Encuesta anónima");
-    cab.appendChild(t);
+    cab.appendChild(el("p", "enc-etiqueta", t("enc.etiqueta", "Encuesta anónima")));
     var x = el("button", "modal-cerrar");
     x.type = "button";
-    x.setAttribute("aria-label", "Cerrar la encuesta");
+    x.setAttribute("aria-label", t("enc.cerrar.aria", "Cerrar la encuesta"));
     x.innerHTML = '<span aria-hidden="true">×</span>';
     x.addEventListener("click", salir);
     cab.appendChild(x);
@@ -55,7 +59,7 @@
       barra.setAttribute("aria-valuemin", "0");
       barra.setAttribute("aria-valuemax", String(E.preguntas.length));
       barra.setAttribute("aria-valuenow", String(progreso.actual));
-      barra.setAttribute("aria-label", "Progreso de la encuesta");
+      barra.setAttribute("aria-label", t("enc.progreso", "Progreso de la encuesta"));
       var relleno = el("span");
       relleno.style.width = (progreso.actual / E.preguntas.length * 100) + "%";
       barra.appendChild(relleno);
@@ -87,10 +91,10 @@
 
   function pintarIntro() {
     cabecera();
-    contenido.appendChild(titulo(E.titulo, "enc-titulo"));
-    contenido.appendChild(el("p", "enc-texto", E.intro));
+    contenido.appendChild(titulo(qu && E.titulo_qu ? E.titulo_qu : t("enc.titulo", E.titulo), "enc-titulo"));
+    contenido.appendChild(el("p", "enc-texto", t("enc.intro", E.intro)));
     var acc = el("div", "enc-acciones");
-    var empezar = el("button", "boton boton-primario", "Empezar");
+    var empezar = el("button", "boton boton-primario", t("enc.empezar", "Empezar"));
     empezar.type = "button";
     empezar.addEventListener("click", function () { paso = 0; pintar(); });
     acc.appendChild(empezar);
@@ -108,9 +112,9 @@
   function pintarPregunta(q) {
     var n = E.preguntas.length;
     cabecera(null, { actual: paso });
-    contenido.appendChild(el("p", "enc-paso", "Pregunta " + (paso + 1) + " de " + n));
+    contenido.appendChild(el("p", "enc-paso", t("enc.paso", "Pregunta {n} de {total}", { n: paso + 1, total: n })));
     var fs = el("fieldset", "enc-campo");
-    var lg = el("legend", "enc-pregunta", q.texto);
+    var lg = el("legend", "enc-pregunta", textoQ(q));
     lg.id = "enc-titulo";
     lg.tabIndex = -1;
     lg.setAttribute("data-foco", "");
@@ -123,11 +127,11 @@
       var ta = el("textarea", "enc-texto-libre");
       ta.rows = 4;
       ta.maxLength = 500;
-      ta.setAttribute("aria-label", q.texto);
+      ta.setAttribute("aria-label", textoQ(q));
       ta.value = resp[q.id] || "";
       ta.addEventListener("input", function () { resp[q.id] = ta.value; refrescar(); });
       fs.appendChild(ta);
-      fs.appendChild(el("p", "enc-ayuda", "Máximo 500 caracteres. No escribas tu nombre ni datos personales."));
+      fs.appendChild(el("p", "enc-ayuda", t("enc.ayuda.abierta", "Máximo 500 caracteres. No escribas tu nombre ni datos personales.")));
     } else {
       var multiple = q.tipo === "multiple";
       var lista = el("div", "enc-opciones");
@@ -152,7 +156,7 @@
           refrescar();
         });
         et.appendChild(inp);
-        et.appendChild(el("span", null, op));
+        et.appendChild(el("span", null, opcionQ(q, i)));
         lista.appendChild(et);
       });
       fs.appendChild(lista);
@@ -160,12 +164,12 @@
     contenido.appendChild(fs);
 
     var acc = el("div", "enc-acciones");
-    var atras = el("button", "boton boton-claro", paso === 0 ? "Volver" : "Atrás");
+    var atras = el("button", "boton boton-claro", paso === 0 ? t("enc.atras", "Volver") : t("enc.atras", "Atrás"));
     atras.type = "button";
     atras.addEventListener("click", function () { paso = paso === 0 ? -1 : paso - 1; pintar(); });
     acc.appendChild(atras);
     var ultima = paso === n - 1;
-    siguiente = el("button", "boton boton-primario", ultima ? "Enviar" : "Siguiente");
+    siguiente = el("button", "boton boton-primario", ultima ? t("enc.enviar", "Enviar") : t("enc.siguiente", "Siguiente"));
     siguiente.type = "button";
     siguiente.disabled = !valido(q);
     siguiente.addEventListener("click", function () {
@@ -174,7 +178,7 @@
     });
     acc.appendChild(siguiente);
     contenido.appendChild(acc);
-    if (!q.obligatoria) contenido.appendChild(el("p", "enc-ayuda", "Esta pregunta es opcional."));
+    if (!q.obligatoria) contenido.appendChild(el("p", "enc-ayuda", t("enc.opcional", "Esta pregunta es opcional.")));
     enfocarTitulo();
   }
 
@@ -183,10 +187,10 @@
     cabecera();
     var prueba = !(E.destino && E.destino.url);
     if (estado === "error") {
-      contenido.appendChild(titulo("No pudimos enviar tus respuestas", "enc-titulo"));
-      contenido.appendChild(el("p", "enc-texto", "Parece que no hay conexión. Tus respuestas siguen aquí: puedes intentarlo de nuevo."));
+      contenido.appendChild(titulo(t("enc.error.t", "No pudimos enviar tus respuestas"), "enc-titulo"));
+      contenido.appendChild(el("p", "enc-texto", t("enc.error.p", "Parece que no hay conexión. Tus respuestas siguen aquí: puedes intentarlo de nuevo.")));
       var acc0 = el("div", "enc-acciones");
-      var reint = el("button", "boton boton-primario", "Intentar de nuevo");
+      var reint = el("button", "boton boton-primario", t("enc.reintentar", "Intentar de nuevo"));
       reint.type = "button";
       reint.addEventListener("click", enviar);
       acc0.appendChild(reint);
@@ -194,12 +198,12 @@
       enfocarTitulo();
       return;
     }
-    contenido.appendChild(titulo(prueba ? "Modo de prueba" : "¡Gracias por responder!", "enc-titulo"));
+    contenido.appendChild(titulo(prueba ? t("enc.prueba.t", "Modo de prueba") : t("enc.gracias.t", "¡Gracias por responder!"), "enc-titulo"));
     contenido.appendChild(el("p", "enc-texto", prueba
-      ? "Esta encuesta todavía no está conectada a un formulario, así que tus respuestas no se guardaron."
-      : "Tus respuestas son anónimas y se publicarán junto con las de las demás personas, de forma agregada."));
+      ? t("enc.prueba.p", "Esta encuesta todavía no está conectada a un formulario, así que tus respuestas no se guardaron.")
+      : t("enc.gracias.p", "Tus respuestas son anónimas y se publicarán junto con las de las demás personas, de forma agregada.")));
     var acc = el("div", "enc-acciones");
-    var fin = el("button", "boton boton-primario", opciones.desdeAviso ? "Entrar a la página" : "Cerrar");
+    var fin = el("button", "boton boton-primario", opciones.desdeAviso ? t("enc.entrar", "Entrar a la página") : t("enc.cerrar", "Cerrar"));
     fin.type = "button";
     fin.addEventListener("click", function () {
       M.cerrar(modal);
@@ -213,10 +217,10 @@
   function pintarYaRespondio() {
     limpiar();
     cabecera();
-    contenido.appendChild(titulo("Ya respondiste la encuesta", "enc-titulo"));
-    contenido.appendChild(el("p", "enc-texto", "Este navegador ya envió una respuesta. ¡Gracias! Para mantener los resultados confiables, cada persona responde una sola vez."));
+    contenido.appendChild(titulo(t("enc.ya.t", "Ya respondiste la encuesta"), "enc-titulo"));
+    contenido.appendChild(el("p", "enc-texto", t("enc.ya.p", "Este navegador ya envió una respuesta. ¡Gracias! Para mantener los resultados confiables, cada persona responde una sola vez.")));
     var acc = el("div", "enc-acciones");
-    var fin = el("button", "boton boton-primario", opciones.desdeAviso ? "Entrar a la página" : "Cerrar");
+    var fin = el("button", "boton boton-primario", opciones.desdeAviso ? t("enc.entrar", "Entrar a la página") : t("enc.cerrar", "Cerrar"));
     fin.type = "button";
     fin.addEventListener("click", function () {
       M.cerrar(modal);

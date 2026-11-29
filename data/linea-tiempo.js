@@ -3,19 +3,32 @@
 
   Campos:
     fecha     texto que se muestra (ej. "21 de mayo de 2026")
-    estado    "hecho" | "por precisar" | "previsto"
+    estado    "hecho" | "previsto"
     titulo    una frase
-    texto     qué pasó, solo con lo que dicen las fuentes y atribuyendo cada versión
-    fuentes   [{ medio, titulo, url }]   (vacío si aún falta fuente)
-    nota      (opcional) aclaración sobre discrepancias o datos pendientes
+    texto     qué pasó, atribuyendo cada versión a quien la dice
+    fuentes   [{ medio, titulo, url }]   (puede ir vacío: hechos que vivió el grupo)
+    nota      (opcional) aclaración sobre discrepancias entre fuentes
 
-  Regla: no se agrega un hecho sin fuente. Si falta, se marca "por precisar".
+  Regla: lo que viene de una fuente la cita; lo que viene del registro del grupo lo dice en el texto.
 */
 window.LINEA = [
   {
+    fecha: "13 de mayo de 2026",
+    estado: "hecho",
+    titulo: "Estudiantes toman el edificio del rectorado",
+    texto: "Según el registro del grupo, la toma del edificio rectoral comenzó el 13 de mayo. Según Pressenza, duró varios días.",
+    fuentes: [
+      {
+        medio: "Pressenza",
+        titulo: "Perú: se suspende reforma de pensiones y abren mesa de diálogo en la PUCP",
+        url: "https://www.pressenza.com/es/2026/05/peru-se-suspende-reforma-de-pensiones-y-abren-mesa-de-dialogo-en-la-pucp/"
+      }
+    ]
+  },
+  {
     fecha: "14 de mayo de 2026",
     estado: "hecho",
-    titulo: "Se anuncia el nuevo sistema de pensiones y becas, y empiezan las protestas",
+    titulo: "La universidad explica el nuevo sistema de pensiones y becas y descarta represalias",
     texto: "La vicerrectora Mónica Bonifaz explicó que, desde el ciclo 2027, las nueve escalas de pago serían reemplazadas por ocho niveles: cuatro de beca parcial con alto subsidio y cuatro escalas regulares. Hubo protestas, ingreso forzado a oficinas administrativas y bloqueos fuera de la universidad. Bonifaz afirmó que «la universidad nunca toma represalias».",
     fuentes: [
       {
@@ -26,24 +39,10 @@ window.LINEA = [
     ]
   },
   {
-    fecha: "Mayo de 2026 (fechas por precisar)",
-    estado: "por precisar",
-    titulo: "Estudiantes toman el edificio del rectorado",
-    texto: "Las movilizaciones culminaron con la toma del edificio rectoral, que según Pressenza duró varios días. La fuente no da las fechas exactas.",
-    fuentes: [
-      {
-        medio: "Pressenza",
-        titulo: "Perú: se suspende reforma de pensiones y abren mesa de diálogo en la PUCP",
-        url: "https://www.pressenza.com/es/2026/05/peru-se-suspende-reforma-de-pensiones-y-abren-mesa-de-dialogo-en-la-pucp/"
-      }
-    ],
-    nota: "Pendiente: confirmar con una tercera fuente el día de inicio y de fin de la toma."
-  },
-  {
     fecha: "21 de mayo de 2026",
     estado: "hecho",
     titulo: "Rectorado y estudiantes firman un acuerdo",
-    texto: "El Equipo Rectoral elevaría al Consejo Universitario el pedido de suspender el nuevo sistema. Se conformaría una mesa de diálogo sobre pensiones y becas. Los incidentes de las protestas se evaluarían con un enfoque de justicia restaurativa y «no punitiva». El texto no detalla qué pasaría con los procesos disciplinarios.",
+    texto: "El Equipo Rectoral elevaría al Consejo Universitario el pedido de suspender el nuevo sistema. Se conformaría una mesa de diálogo sobre pensiones y becas. Los incidentes de las protestas se evaluarían con un enfoque de justicia restaurativa y «no punitiva».",
     fuentes: [
       {
         medio: "Gestión",
@@ -67,10 +66,10 @@ window.LINEA = [
     ]
   },
   {
-    fecha: "Antes del 18 de noviembre (fecha por precisar)",
-    estado: "por precisar",
+    fecha: "Octubre de 2026",
+    estado: "hecho",
     titulo: "Se notifican procesos disciplinarios a nueve estudiantes",
-    texto: "La vicepresidenta de la Federación de Estudiantes, Consuelo Escobar, dijo que los estudiantes dejaron de asistir a la mesa de diálogo «en el momento en el que se notificaron los procesos disciplinarios». El rector, Julio del Valle Ballón, explicó que son nueve estudiantes y que los procesos son por presuntas agresiones y daños a la infraestructura.",
+    texto: "Según el registro del grupo, en octubre se notificaron procesos disciplinarios a nueve estudiantes. La vicepresidenta de la Federación de Estudiantes, Consuelo Escobar, dijo que los estudiantes dejaron de asistir a la mesa de diálogo «en el momento en el que se notificaron los procesos disciplinarios». El rector, Julio del Valle Ballón, explicó que son nueve estudiantes y que los procesos son por presuntas agresiones y daños a la infraestructura.",
     fuentes: [
       {
         medio: "Diario Correo",
@@ -82,8 +81,7 @@ window.LINEA = [
         titulo: "Estudiantes de la PUCP bloquean accesos por rechazo a nuevo sistema de pensiones",
         url: "https://gestion.pe/peru/estudiantes-de-la-pucp-bloquean-accesos-por-rechazo-a-nuevo-sistema-de-pensiones-noticia/"
       }
-    ],
-    nota: "Pendiente: la fecha de notificación. Ninguna de las notas consultadas la da."
+    ]
   },
   {
     fecha: "18 de noviembre de 2026",
@@ -114,11 +112,10 @@ window.LINEA = [
   },
   {
     fecha: "20 de noviembre de 2026",
-    estado: "por precisar",
+    estado: "hecho",
     titulo: "Tercer día de toma de accesos",
     texto: "Según el registro del grupo, la toma de accesos se mantuvo hasta el viernes 20.",
-    fuentes: [],
-    nota: "Pendiente: documentar este día con una fuente (nota de prensa, comunicado o testimonio con consentimiento)."
+    fuentes: []
   },
   {
     fecha: "Diciembre de 2026 (previsto)",

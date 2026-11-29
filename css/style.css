@@ -1765,3 +1765,27 @@ body.menu-abierto {
   background: var(--tinta);
   color: var(--crema);
 }
+
+/* ---------- Selector de idioma ---------- */
+.cabecera-der { display: flex; align-items: center; gap: 12px; }
+.idioma { display: inline-flex; border: 2px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); }
+.idioma button {
+  font: 600 0.8rem/1 var(--texto);
+  padding: 8px 11px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.idioma button[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+.idioma button:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+.idioma-aviso { margin: 0 0 14px; }
+.nota-revision { font-size: 0.9rem; opacity: 0.85; border-left: 4px solid var(--amarillo); padding-left: 10px; }
+@media (max-width: 480px) { .idioma button { padding: 8px 8px; font-size: 0.74rem; } .cabecera-der { gap: 8px; } }
+
+/* Idioma dentro del chat */
+.chasqui-idioma { display: flex; align-items: center; gap: 8px; padding: 6px 12px 10px; font-size: 0.8rem; }
+.chasqui-idioma .idioma button { min-height: 30px; padding: 6px 10px; font-size: 0.76rem; }
+.chasqui-nota { margin: 0; padding: 0 12px 10px; font-size: 0.74rem; opacity: 0.8; }
+.idioma-aviso { align-self: flex-start; width: max-content; max-width: 100%; }

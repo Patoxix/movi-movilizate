@@ -19,7 +19,7 @@ Sitio estático (HTML, CSS y JavaScript, sin herramientas de compilación). Las 
 
 ## Reglas del proyecto
 
-- Cada hecho lleva su fuente. Si falta, se marca «por precisar».
+- Los hechos de la prensa llevan su fuente; los que vivió el grupo lo dicen en el texto.
 - Se muestran las dos versiones (estudiantes y rectorado), cada una atribuida.
 - No se suben nombres de estudiantes con procesos abiertos, consentimientos firmados, datos de contacto ni logotipos de la PUCP o de la Federación. El historial de un repositorio no se borra fácil.
 - Los testimonios se publican solo con consentimiento informado.
@@ -27,8 +27,10 @@ Sitio estático (HTML, CSS y JavaScript, sin herramientas de compilación). Las 
 ## Publicar en GitHub Pages
 
 Settings → Pages → Source: «Deploy from a branch», rama `main`, carpeta `/ (root)`.
-La dirección será `https://patoxix.github.io/movi-movilizate/`.
+El sitio se publica en **https://movilizatepucp.site** (el archivo `CNAME` guarda el dominio; no lo borres).
 
 ## Ver el sitio en tu computadora
 
 Desde la carpeta: `python3 -m http.server` y abre `http://localhost:8000`.
+
+Contacto del proyecto: contacto@movilizatepucp.site

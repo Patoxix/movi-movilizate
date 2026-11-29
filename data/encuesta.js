@@ -1,6 +1,9 @@
 /*
   Encuesta emergente. Aquí se editan las preguntas y las opciones.
 
+  Para el quechua: texto_qu y opciones_qu (misma cantidad y orden que opciones). A Google Forms siempre se envía
+  el valor en español. Si falta la versión en quechua, se muestra el español.
+
   PREGUNTAS PROVISIONALES: son una propuesta para probar el flujo. El grupo las reemplazará.
 
   Cada pregunta:
@@ -23,6 +26,7 @@
 */
 window.ENCUESTA = {
   titulo: "Encuesta a la comunidad PUCP",
+  titulo_qu: "Encuesta PUCP ayllupaq",
   intro: "Es breve (unos 2 minutos), anónima y voluntaria. No pedimos tu nombre ni tu correo. Los resultados se publicarán de forma agregada.",
   destino: {
     tipo: "google-forms",
@@ -35,6 +39,8 @@ window.ENCUESTA = {
       tipo: "unica",
       texto: "¿Conoces lo que ha pasado desde mayo con el nuevo sistema de pensiones?",
       opciones: ["Nada", "Algo", "Bastante", "Mucho"],
+      texto_qu: "¿Mayo killamanta kunankama musuq pensiones nisqamanta imakuna pasasqanta yachankichu?",
+      opciones_qu: ["Mana imatapas", "Pisillata", "Achkhata", "Ancha achkhata"],
       obligatoria: true
     },
     {
@@ -42,6 +48,8 @@ window.ENCUESTA = {
       tipo: "multiple",
       texto: "¿Cómo te enteras de lo que pasa? Puedes marcar varias.",
       opciones: ["Redes sociales", "Compañeros", "Docentes", "Comunicados de la universidad", "Comunicados de la Federación", "Medios de prensa", "No me entero"],
+      texto_qu: "¿Imaynatan willakuykunata yachanki? Achkhatapas akllayta atinki.",
+      opciones_qu: ["Redes sociales", "Kuska yachakuqkuna", "Yachachiqkuna", "Universidadpa willaynin", "Federaciónpa willaynin", "Willakuq medios", "Manan yachanichu"],
       obligatoria: true
     },
     {
@@ -49,6 +57,8 @@ window.ENCUESTA = {
       tipo: "unica",
       texto: "¿Apoyas las movilizaciones estudiantiles?",
       opciones: ["Sí", "En parte", "No", "No sé"],
+      texto_qu: "¿Yachakuqkunapa movilizacionninkunata yanapankichu?",
+      opciones_qu: ["Arí", "Pisillata", "Manan", "Manan yachanichu"],
       obligatoria: true
     },
     {
@@ -56,6 +66,8 @@ window.ENCUESTA = {
       tipo: "unica",
       texto: "¿Has participado en alguna?",
       opciones: ["Sí", "No"],
+      texto_qu: "¿Huk movilizacionpi karqankichu?",
+      opciones_qu: ["Arí", "Mana"],
       obligatoria: true
     },
     {
@@ -63,12 +75,15 @@ window.ENCUESTA = {
       tipo: "multiple",
       texto: "Si no has participado, ¿por qué? Puedes marcar varias.",
       opciones: ["No sabía qué estaba pasando", "Miedo a sanciones", "Falta de tiempo", "No confío en quienes convocan", "No estoy de acuerdo con la forma de protesta", "No me afecta", "Otra razón", "He participado"],
+      texto_qu: "Mana karqaspaqa, ¿imarayku? Achkhatapas akllayta atinki.",
+      opciones_qu: ["Mana yacharqanichu imataq pasasqanta", "Sanciónmanta manchakuy", "Mana tiempoyuq kani", "Mana atiyniyuqkunapi confiakuni", "Manan protestapa ruwayninwan kuskachu kani", "Manan nuqamanqa chayanchu", "Huk imarayku", "Karqanin"],
       obligatoria: false
     },
     {
       id: "mas",
       tipo: "abierta",
       texto: "¿Qué te haría participar más? (opcional)",
+      texto_qu: "¿Imataq aswan participayta munachisunki? (munaspalla)",
       obligatoria: false
     }
   ]

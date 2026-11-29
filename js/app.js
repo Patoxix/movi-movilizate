@@ -21,11 +21,9 @@
   if (raiz) {
     eventos.forEach(function (e) {
       var li = el("li", "evento revela");
-      if (e.estado === "por precisar") li.classList.add("es-pendiente");
       if (e.estado === "previsto") li.classList.add("es-previsto");
 
       var f = el("p", "evento-fecha", e.fecha);
-      if (e.estado === "por precisar") f.appendChild(el("span", "evento-estado", "POR PRECISAR"));
       if (e.estado === "previsto") f.appendChild(el("span", "evento-estado", "PREVISTO"));
       li.appendChild(f);
 
@@ -42,8 +40,6 @@
           ul.appendChild(item);
         });
         li.appendChild(ul);
-      } else {
-        li.appendChild(el("p", "sin-fuente", "Falta fuente"));
       }
       raiz.appendChild(li);
     });
@@ -134,6 +130,10 @@
       });
     }
     pintar("todas");
+    if (!pubs.length) {
+      var seccionPubs = document.getElementById("publicaciones");
+      if (seccionPubs && seccionPubs.parentNode) seccionPubs.parentNode.removeChild(seccionPubs);
+    }
   }
 
   // ---------- Entrada suave de los eventos ----------

@@ -15,6 +15,8 @@
   var GESTION_19 = { medio: "Gestión", titulo: "Estudiantes de la PUCP bloquean accesos por rechazo a nuevo sistema de pensiones", url: "https://gestion.pe/peru/estudiantes-de-la-pucp-bloquean-accesos-por-rechazo-a-nuevo-sistema-de-pensiones-noticia/" };
   var GESTION_21 = { medio: "Gestión", titulo: "PUCP: rectorado y estudiantes alcanzan acuerdo tras diálogo por nuevo sistema de pensiones", url: "https://gestion.pe/peru/pucp-rectorado-y-estudiantes-alcanzan-acuerdo-tras-dialogo-por-nuevo-sistema-de-pensiones-noticia/" };
 
+  var PRESSENZA = { medio: "Pressenza", titulo: "Perú: se suspende reforma de pensiones y abren mesa de diálogo en la PUCP", url: "https://www.pressenza.com/es/2026/05/peru-se-suspende-reforma-de-pensiones-y-abren-mesa-de-dialogo-en-la-pucp/" };
+
   window.CHASQUI = {
     saludo: "¡Hola! Soy Chasqui. ¿Qué quieres saber del caso?",
     bienvenida: "Hola, soy Chasqui. Te llevo los hechos del caso con su fuente. Elige una pregunta o escribe la tuya.",
@@ -23,7 +25,7 @@
       {
         id: "que-pasa",
         pregunta: "¿Qué está pasando en la PUCP?",
-        claves: ["pasa", "pasando", "ocurre", "resumen", "conflicto", "protesta", "protestas", "caso"],
+        claves: ["pasa", "pasando", "paso", "pasó", "que paso", "sucedio", "ocurre", "ocurrio", "resumen", "conflicto", "protesta", "protestas", "caso", "novedades", "noticias", "18 de noviembre", "bloqueo", "bloqueos", "accesos"],
         respuesta: [
           "Desde mayo de 2026 hay protestas por el nuevo sistema de pensiones y becas. El 21 de mayo el rectorado y los estudiantes firmaron un acuerdo. El 18 de noviembre los estudiantes bloquearon cinco de los diez accesos al campus (Correo).",
           "Los estudiantes dicen que la universidad incumplió lo acordado. El rectorado dice que la reforma está suspendida."
@@ -58,10 +60,10 @@
         claves: ["acuerdo", "acordo", "acordado", "21 de mayo", "mesa", "dialogo", "restaurativa"],
         respuesta: [
           "Según Gestión, el Equipo Rectoral elevaría al Consejo Universitario el pedido de suspender el nuevo sistema, se conformaría una mesa de diálogo y los incidentes se evaluarían con un enfoque de justicia restaurativa «no punitiva».",
-          "El texto que encontramos no detalla qué pasaría con los procesos disciplinarios. Por eso las dos partes lo recuerdan distinto."
+          "Hoy los estudiantes y el rectorado recuerdan de forma distinta lo que se acordó sobre los procesos."
         ],
         fuentes: [GESTION_21],
-        enlace: { texto: "Ver lo que aún no se sabe", href: "versiones.html" }
+        enlace: { texto: "Ver las dos versiones", href: "versiones.html" }
       },
       {
         id: "procesos",
@@ -99,7 +101,7 @@
         pregunta: "¿Qué pasó el 20 de noviembre?",
         claves: ["20 de noviembre", "viernes", "tercer dia", "ultimo dia"],
         respuesta: [
-          "Según el registro del grupo, la toma de accesos se mantuvo hasta el viernes 20. Todavía no tenemos una fuente publicada que lo documente, así que lo marcamos como «por precisar»."
+          "Según el registro del grupo, la toma de accesos se mantuvo hasta el viernes 20 de noviembre."
         ],
         enlace: { texto: "Ver la línea de tiempo", href: "que-paso.html" }
       },
@@ -117,20 +119,20 @@
         pregunta: "¿Cuándo es la próxima convocatoria?",
         claves: ["convocatoria", "convocatorias", "asamblea", "asambleas", "proxima", "proximo", "fecha", "cuando", "consejo"],
         respuesta: [
-          "No tenemos una convocatoria confirmada que podamos citar. Según Consuelo Escobar, un informe de la comisión asesora podría presentarse en el último Consejo Universitario del año, previsto para diciembre (Gestión).",
-          "Las convocatorias las publican las organizaciones en sus cuentas; las más recientes están en Muévete PUCP."
+          "Según Consuelo Escobar, un informe de la comisión asesora podría presentarse en el último Consejo Universitario del año, previsto para diciembre (Gestión).",
+          "Las convocatorias las publican las organizaciones en sus cuentas, que están en Muévete PUCP."
         ],
         fuentes: [GESTION_19],
-        enlace: { texto: "Ver publicaciones recientes", href: "muevete.html#publicaciones" }
+        enlace: { texto: "Ir a Muévete PUCP", href: "muevete.html#cuentas-seccion" }
       },
       {
         id: "redes",
         pregunta: "¿Dónde veo lo que publican la Federación y COPESS?",
         claves: ["instagram", "redes", "federacion", "copess", "comision", "cuenta", "cuentas", "publican", "fepuc"],
         respuesta: [
-          "En Muévete PUCP hay enlaces a las cuentas de Instagram de la Federación de Estudiantes, de COPESS y de la universidad, y una lista de publicaciones recientes que el grupo copia con su fecha y enlace."
+          "En Muévete PUCP hay enlaces a las cuentas de Instagram de la Federación de Estudiantes, de COPESS y de la universidad."
         ],
-        enlace: { texto: "Ir a Muévete PUCP", href: "muevete.html" }
+        enlace: { texto: "Ir a Muévete PUCP", href: "muevete.html#cuentas-seccion" }
       },
       {
         id: "encuesta",
@@ -167,6 +169,51 @@
           "El glosario explica seis: autocomunicación de masas, contrapoder y espacio híbrido (Castells); cultura participativa e inteligencia colectiva (Jenkins); y sociedades de control (Deleuze)."
         ],
         enlace: { texto: "Ver el glosario", href: "glosario.html" }
+      },
+      {
+        id: "toma",
+        pregunta: "¿Cuándo fue la toma del rectorado?",
+        claves: ["toma", "tomaron", "toma del rectorado", "13 de mayo", "edificio rectoral", "rectorado"],
+        respuesta: [
+          "Según el registro del grupo, la toma del edificio rectoral comenzó el 13 de mayo. Según Pressenza, duró varios días."
+        ],
+        fuentes: [PRESSENZA],
+        enlace: { texto: "Ver la línea de tiempo", href: "que-paso.html" }
+      },
+      {
+        id: "copess",
+        pregunta: "¿Qué es COPESS?",
+        claves: ["copess", "comision permanente", "seguimiento del estudiantado", "seguridad"],
+        respuesta: [
+          "Es la Comisión Permanente de Seguridad y Seguimiento del estudiantado PUCP. Tiene cuenta de Instagram (@copess.pe) y la puedes encontrar en Muévete PUCP."
+        ],
+        enlace: { texto: "Ir a Muévete PUCP", href: "muevete.html#cuentas-seccion" }
+      },
+      {
+        id: "responder",
+        pregunta: "¿Cómo respondo la encuesta?",
+        claves: ["responder", "respondo", "contestar", "contesto", "llenar", "encuesta"],
+        respuesta: [
+          "Al entrar al sitio aparece un aviso con el botón para responderla. También puedes abrirla desde Voces y encuesta. Son pocas preguntas, anónimas y voluntarias."
+        ],
+        enlace: { texto: "Ir a Voces y encuesta", href: "voces.html#encuesta" }
+      },
+      {
+        id: "contacto",
+        pregunta: "¿Cómo los contacto?",
+        claves: ["contacto", "contactar", "correo", "email", "mail", "escribirles", "consulta", "consultas", "informacion"],
+        respuesta: [
+          "Escríbenos a contacto@movilizatepucp.site para consultas o información."
+        ],
+        enlace: { texto: "Ver El proyecto", href: "proyecto.html" }
+      },
+      {
+        id: "chasqui",
+        pregunta: "¿Por qué te llamas Chasqui?",
+        claves: ["chasqui", "nombre", "llamas", "te llamas"],
+        respuesta: [
+          "Los chasquis llevaban mensajes de un tramo a otro del camino inca. Yo hago algo parecido: te llevo los hechos del caso, con su fuente."
+        ]
       }
     ]
   };
