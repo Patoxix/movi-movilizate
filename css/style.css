@@ -1789,3 +1789,8 @@ body.menu-abierto {
 .chasqui-idioma .idioma button { min-height: 30px; padding: 6px 10px; font-size: 0.76rem; }
 .chasqui-nota { margin: 0; padding: 0 12px 10px; font-size: 0.74rem; opacity: 0.8; }
 .idioma-aviso { align-self: flex-start; width: max-content; max-width: 100%; }
+@media (max-width: 480px) {
+  .idioma button { padding: 6px 7px; font-size: 0.7rem; line-height: 1.1; }
+  .cabecera-der { gap: 6px; min-width: 0; }
+  .marca span { font-size: 1.05rem; }
+}

@@ -37,6 +37,6 @@
 
 - Dominio: https://movilizatepucp.site. Contacto: contacto@movilizatepucp.site.
 - Chasqui conversador: responde saludos igual que se los escriben, agradecimientos, despedidas y «¿eres una IA?» (responde que es Chasqui, el asistente de preguntas frecuentes). Entiende preguntas sin «¿», sin tildes y con abreviaturas.
-- Quechua (Runasimi, variedad Cusco-Collao): selector Español/Runasimi en la cabecera, el aviso y el chat. Traducidos: aviso, encuesta, menú, Chasqui (interfaz, saludos, nombres de preguntas y 4 respuestas) y un resumen del manifiesto. El resto de páginas sigue en español.
+- Quechua (Runasimi, variedad Cusco-Collao): selector Español / Quechua (Runasimi) en la cabecera, el aviso y el chat. Traducidos: aviso, encuesta, menú, Chasqui (interfaz, saludos, nombres de preguntas y 4 respuestas) y un resumen del manifiesto. El resto de páginas sigue en español.
 - La traducción es un BORRADOR sin revisar: hace falta que una persona que hable quechua la revise (`data/qu.js`, `data/chasqui-qu.js`, `texto_qu` y `opciones_qu` en `data/encuesta.js`). Mientras tanto el sitio avisa «Traducción al quechua en revisión».
 - Si cambian las preguntas de la encuesta, hay que traducirlas de nuevo.

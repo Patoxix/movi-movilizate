@@ -21,6 +21,7 @@
   var t = I.t;
   var esQu = I.lang() === "qu";
   I.bloques();
+  if (I.aplicar) I.aplicar();
 
   function el(tag, clase, texto) {
     var n = document.createElement(tag);

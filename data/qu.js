@@ -7,6 +7,15 @@
   Cada clave se usa en el código así:  t("clave", "texto en español").  Si la clave no está aquí, se ve el español.
 */
 window.MOVI_QU = {
+  /* Inicio (portada) */
+  "hero.etiqueta": "PUCP · pensiones protestakunapas · 2026",
+  "hero.h1a": "Yachay.",
+  "hero.h1b": "Hamut'ay.",
+  "hero.h1c": "Kuyuriy.",
+  "hero.texto": "Imakuna PUCPpi pasasqanta mayumanta: fuentekunawan, yachakuqkunaq rimasqanwan, rectoradoq rimasqanwanpas. Ama pipas willakuylla uyarispa akllananpaq.",
+  "hero.b1": "Pasasqakunata qhaway",
+  "hero.b2": "Imaynatan participayta atiyman",
+
   /* Menú */
   "menu.abrir": "Menú kichay",
   "menu.cerrar": "Menú wichq'ay",

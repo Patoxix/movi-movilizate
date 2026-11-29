@@ -27,7 +27,7 @@ window.MOVI_I18N = (function () {
     caja.className = "idioma" + (clase ? " " + clase : "");
     caja.setAttribute("role", "group");
     caja.setAttribute("aria-label", "Idioma / Simi");
-    [["es", "Español"], ["qu", "Runasimi"]].forEach(function (par) {
+    [["es", "Español"], ["qu", "Quechua (Runasimi)"]].forEach(function (par) {
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = par[1];
@@ -43,5 +43,12 @@ window.MOVI_I18N = (function () {
       n.hidden = n.getAttribute("data-lang") !== lang;
     });
   }
-  return { lang: function () { return lang; }, t: t, fijar: fijar, selector: selector, bloques: bloques };
+  function aplicar() {
+    if (lang !== "qu") return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (n) {
+      var v = window.MOVI_QU && window.MOVI_QU[n.getAttribute("data-i18n")];
+      if (typeof v === "string") n.textContent = v;
+    });
+  }
+  return { aplicar: aplicar, lang: function () { return lang; }, t: t, fijar: fijar, selector: selector, bloques: bloques };
 })();
