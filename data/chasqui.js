@@ -139,7 +139,7 @@
         pregunta: "¿La encuesta es anónima?",
         claves: ["encuesta", "anonima", "anonimo", "datos", "correo", "nombre", "privacidad"],
         respuesta: [
-          "Sí. Es voluntaria y no pedimos nombre ni correo. Los resultados se publicarán de forma agregada, no respuestas individuales."
+          "Sí. No pedimos nombre ni correo. Los resultados se publicarán de forma agregada, no respuestas individuales."
         ],
         enlace: { texto: "Ver la página de la encuesta", href: "voces.html#encuesta" }
       },
@@ -194,7 +194,7 @@
         pregunta: "¿Cómo respondo la encuesta?",
         claves: ["responder", "respondo", "contestar", "contesto", "llenar", "encuesta"],
         respuesta: [
-          "Al entrar al sitio aparece un aviso con el botón para responderla. También puedes abrirla desde Voces y encuesta. Son pocas preguntas, anónimas y voluntarias."
+          "Al entrar al sitio aparece un aviso con el botón para responderla, y hay que responderla para ver la página. También puedes abrirla desde Voces y encuesta. Son pocas preguntas y son anónimas."
         ],
         enlace: { texto: "Ir a Voces y encuesta", href: "voces.html#encuesta" }
       },

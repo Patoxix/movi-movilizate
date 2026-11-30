@@ -45,9 +45,9 @@ window.MOVI_QU = {
   "aviso.etiqueta": "Importante willay",
   "aviso.titulo": "Manaraq haykuspa",
   "aviso.p1": "Kay p'anqaqa huk yachay proyectom, curso Información y Cultura Digital nisqapaq (PUCP, 2026-2). Manan universidadpa nitaq Federación de Estudiantespa oficial p'anqanchu.",
-  "aviso.p2": "Kunan huk pisi encuestata kutichinaykita munayku. Mana sutiyuqmi, munaspallan kutichinki. Chaywanmi yachayku imaynatan runakuna kay willakuykunamanta yachanku. Manan sutiykita nitaq correoykita mañakuykuchu.",
+  "aviso.p2": "P'anqaman haykunaykipaqqa huk pisi encuestata kutichinaykita mañakuyku. Mana sutiyuqmi. Chaywanmi yachayku imaynatan runakuna kay willakuykunamanta yachanku. Manan sutiykita nitaq correoykita mañakuykuchu.",
   "aviso.boton": "Encuestata kutichiy",
-  "aviso.pie": "P'anqata qhawanaykipaqqa encuestata kutichiy, otaq kay willayta × nisqawan wichq'ay.",
+  "aviso.pie": "P'anqata qhawanaykipaqqa encuestata kutichinaykim.",
   "aviso.cerrar": "Wichq'ay",
   "aviso.cerrar.aria": "Willayta wichq'ay, p'anqamanta haykuy",
 
@@ -59,7 +59,7 @@ window.MOVI_QU = {
   /* Encuesta */
   "enc.etiqueta": "Mana sutiyuq encuesta",
   "enc.titulo": "Encuesta PUCP ayllupaq",
-  "enc.intro": "Pisillan (iskay minutu hina), mana sutiyuq, munaspalla. Manan sutiykita nitaq correoykita mañakuykuchu. Tukuy kutichisqakunaqa huñusqallan willasqa kanqa.",
+  "enc.intro": "Pisillan (iskay minutu hina), mana sutiyuq. Manan sutiykita nitaq correoykita mañakuykuchu. Tukuy kutichisqakunaqa huñusqallan willasqa kanqa.",
   "enc.empezar": "Qallariy",
   "enc.siguiente": "Qatiqnin",
   "enc.atras": "Qhipaman",

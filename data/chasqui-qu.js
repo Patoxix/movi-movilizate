@@ -34,7 +34,7 @@
     "chasqui": "¿Imarayku Chasqui sutiyki?"
   };
   var R = {
-    "encuesta": ["Arí. Munaspallan kutichinki, manan sutiykita nitaq correoykita mañakuykuchu. Tukuy kutichisqakunata huñusqallan willasaqku, sapa kutichiyta manan."],
+    "encuesta": ["Arí. Manan sutiykita nitaq correoykita mañakuykuchu. Tukuy kutichisqakunata huñusqallan willasaqku, sapa kutichiyta manan."],
     "quien": ["Yachakuqkunapa huñunmi, curso Información y Cultura Digital nisqapi (PUCP, 2026-2). Manan universidadpa nitaq Federación de Estudiantespa oficial medionchu."],
     "contacto": ["Qillqamuwayku: contacto@movilizatepucp.site. Tapukuykunapaq otaq willakuykunapaq."],
     "chasqui": ["Chasquikunan inka ñanpi willakuykunata apaqku, huk tampumanta huk tampukama. Ñuqapas chaynallam kani: caso nisqamanta willakuykunata apamuyki, fuentenkunawan."]

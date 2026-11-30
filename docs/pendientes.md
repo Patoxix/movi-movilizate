@@ -18,7 +18,7 @@
 
 ## Cambios de la versión 2 (23 nov)
 
-- Aviso importante como ventana a pantalla casi completa que bloquea la página hasta cerrar con la × o responder la encuesta. La encuesta se responde en una ventana emergente, no en un enlace.
+- Aviso importante como ventana a pantalla casi completa que bloquea la página hasta responder la encuesta (desde el 30 nov ya no tiene ×). La encuesta se responde en una ventana emergente, no en un enlace.
 - Logo: una M. Tipografías nuevas (Zilla Slab y Public Sans).
 - Páginas separadas, con menú de tres rayas.
 - Página de Privacidad (sin cookies).

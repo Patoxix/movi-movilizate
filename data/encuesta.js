@@ -27,7 +27,7 @@
 window.ENCUESTA = {
   titulo: "Encuesta a la comunidad PUCP",
   titulo_qu: "Encuesta PUCP ayllupaq",
-  intro: "Es breve (unos 2 minutos), anónima y voluntaria. No pedimos tu nombre ni tu correo. Los resultados se publicarán de forma agregada.",
+  intro: "Es breve (unos 2 minutos) y anónima. No pedimos tu nombre ni tu correo. Los resultados se publicarán de forma agregada.",
   destino: {
     tipo: "google-forms",
     url: "https://docs.google.com/forms/d/e/1FAIpQLSc_z6vVbxjgtbxdRXSqr0KawIrbV6tTAtR66Peg_p3VZAZ8KQ/formResponse",

@@ -51,12 +51,7 @@
     aviso.setAttribute("aria-modal", "true");
     aviso.setAttribute("aria-labelledby", "aviso-titulo");
     var caja = el("div", "modal-caja");
-    var cerrar = el("button", "modal-cerrar");
-    cerrar.type = "button";
-    cerrar.setAttribute("aria-label", t("aviso.cerrar.aria", "Cerrar el aviso y entrar a la página"));
-    cerrar.innerHTML = '<span class="modal-cerrar-texto">' + t("aviso.cerrar", "Cerrar") + '</span><span aria-hidden="true">×</span>';
-    cerrar.addEventListener("click", cerrarAviso);
-    caja.appendChild(cerrar);
+    // La encuesta es obligatoria: el aviso no tiene × ni se cierra con Esc. Solo se cierra al terminar la encuesta.
     var selA = I.selector("idioma-aviso");
     caja.appendChild(selA);
     caja.appendChild(el("p", "aviso-etiqueta", t("aviso.etiqueta", "Aviso importante")));
@@ -66,7 +61,7 @@
     h.setAttribute("data-foco", "");
     caja.appendChild(h);
     caja.appendChild(el("p", "aviso-parrafo", t("aviso.p1", "Este sitio es un proyecto académico del curso Información y Cultura Digital (PUCP, 2026-2). No es un medio oficial de la universidad ni de la Federación de Estudiantes.")));
-    caja.appendChild(el("p", "aviso-parrafo", t("aviso.p2", "A continuación te invitamos a responder una breve encuesta, anónima y voluntaria, para conocer qué tan informadas están las personas sobre este tema. No pedimos tu nombre ni tu correo.")));
+    caja.appendChild(el("p", "aviso-parrafo", t("aviso.p2", "Para entrar a la página te pedimos responder una breve encuesta anónima, para conocer qué tan informadas están las personas sobre este tema. No pedimos tu nombre ni tu correo.")));
     var acciones = el("div", "aviso-acciones");
     var enc = el("button", "boton boton-oscuro", t("aviso.boton", "Responder la encuesta"));
     enc.type = "button";
@@ -75,7 +70,7 @@
     });
     acciones.appendChild(enc);
     caja.appendChild(acciones);
-    caja.appendChild(el("p", "aviso-pie", t("aviso.pie", "Para ver la página, responde la encuesta o cierra este aviso con la ×.")));
+    caja.appendChild(el("p", "aviso-pie", t("aviso.pie", "Para ver la página, responde la encuesta.")));
     aviso.appendChild(caja);
   }
 
@@ -238,6 +233,6 @@
   /* ---------- Abrir el aviso al final, con la página ya armada ---------- */
   if (aviso) {
     document.body.appendChild(aviso);
-    window.MOVI_MODAL.abrir(aviso, { onEsc: cerrarAviso });
+    window.MOVI_MODAL.abrir(aviso, {});
   }
 })();
