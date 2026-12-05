@@ -152,3 +152,13 @@
     revelas.forEach(function (n) { n.classList.add("visible"); });
   }
 })();
+
+/* Quechua: traduce el contenido ya armado (incluida la línea de tiempo) y el título de la pestaña. */
+(function () {
+  var I = window.MOVI_I18N;
+  if (!I || I.lang() !== "qu") return;
+  I.traducir(document.querySelector("main"));
+  var id = document.body.getAttribute("data-pagina");
+  var tit = I.t("nav." + id + ".t", "");
+  if (tit) document.title = tit + " · Movilízate";
+})();

@@ -50,5 +50,17 @@ window.MOVI_I18N = (function () {
       if (typeof v === "string") n.textContent = v;
     });
   }
-  return { aplicar: aplicar, lang: function () { return lang; }, t: t, fijar: fijar, selector: selector, bloques: bloques };
+  // Traduce el contenido de las páginas con window.MOVI_QU_HTML (data/qu-paginas.js).
+  var HOJAS = "p,h1,h2,h3,h4,li,dt,dd,td,th,figcaption,blockquote,button,a,span,strong,small,label,time";
+  var BLOQUES = "p,h1,h2,h3,h4,li,dt,dd,td,th,figcaption,blockquote,div,section,article,ul,ol,dl";
+  function traducir(raiz) {
+    var D = window.MOVI_QU_HTML;
+    if (lang !== "qu" || !D || !raiz) return;
+    Array.prototype.forEach.call(raiz.querySelectorAll(HOJAS), function (n) {
+      if (!n.isConnected || n.querySelector(BLOQUES)) return;
+      var k = n.innerHTML.replace(/\s+/g, " ").trim();
+      if (Object.prototype.hasOwnProperty.call(D, k)) n.innerHTML = D[k];
+    });
+  }
+  return { traducir: traducir, aplicar: aplicar, lang: function () { return lang; }, t: t, fijar: fijar, selector: selector, bloques: bloques };
 })();

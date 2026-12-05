@@ -194,9 +194,9 @@
         pregunta: "¿Cómo respondo la encuesta?",
         claves: ["responder", "respondo", "contestar", "contesto", "llenar", "encuesta"],
         respuesta: [
-          "Al entrar al sitio aparece un aviso con el botón para responderla, y hay que responderla para ver la página. También puedes abrirla desde Voces y encuesta. Son pocas preguntas y son anónimas."
+          "Al entrar al sitio aparece un aviso con el botón para responderla, y hay que responderla para ver la página. También puedes abrirla desde la página Encuesta. Son pocas preguntas y son anónimas."
         ],
-        enlace: { texto: "Ir a Voces y encuesta", href: "voces.html#encuesta" }
+        enlace: { texto: "Ir a la encuesta", href: "voces.html#encuesta" }
       },
       {
         id: "contacto",

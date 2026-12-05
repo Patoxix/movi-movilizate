@@ -7,7 +7,7 @@
     { href: "index.html", id: "inicio", titulo: "Inicio", desc: "Portada del proyecto" },
     { href: "que-paso.html", id: "que-paso", titulo: "Qué pasó", desc: "Línea de tiempo con fuentes" },
     { href: "versiones.html", id: "versiones", titulo: "Dos versiones", desc: "Estudiantes y rectorado, lado a lado" },
-    { href: "voces.html", id: "voces", titulo: "Voces y encuesta", desc: "Entrevista, testimonios, encuesta y videoensayo" },
+    { href: "voces.html", id: "voces", titulo: "Encuesta", desc: "Encuesta anónima a la comunidad" },
     { href: "muevete.html", id: "muevete", titulo: "Muévete PUCP", desc: "Cómo participar y qué publican las organizaciones" },
     { href: "manifiesto.html", id: "manifiesto", titulo: "Manifiesto", desc: "Lo que defendemos" },
     { href: "glosario.html", id: "glosario", titulo: "Glosario", desc: "Conceptos del curso" },

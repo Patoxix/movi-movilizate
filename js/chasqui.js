@@ -108,7 +108,7 @@
   pieChat.appendChild(I.selector());
   panel.appendChild(pieChat);
   if (qu) {
-    var notaQ = el("p", "chasqui-nota", "Traducción al quechua en revisión. Las respuestas con datos siguen en español.");
+    var notaQ = el("p", "chasqui-nota", "Traducción al quechua en revisión.");
     notaQ.setAttribute("lang", "es");
     panel.appendChild(notaQ);
   }
@@ -158,7 +158,7 @@
       m.appendChild(ul);
     }
     if (p.enlace) {
-      var e = el("a", "msg-enlace", p.enlace.texto + " →");
+      var e = el("a", "msg-enlace", (qu && p.enlace.texto_qu ? p.enlace.texto_qu : p.enlace.texto) + " →");
       e.href = p.enlace.href;
       m.appendChild(e);
     }

@@ -3,9 +3,7 @@
 | Pieza | Estado | Qué falta |
 |---|---|---|
 | Manifiesto (200–300 palabras) | Borrador en la página | Que el grupo lo lea, lo edite y quite la etiqueta «Borrador» |
-| Entrevista (3–5 min) | Pendiente | Grabarla, consentimiento informado, subir el enlace |
 | Encuesta (≥ 5 personas, a favor y en contra) | Pendiente | Crear el formulario (ver `encuesta-propuesta.md`), pegar el enlace |
-| Videoensayo (1–3 min) | Pendiente | Producirlo y subirlo |
 | Glosario (5–6 conceptos con bibliografía) | Borrador en la página | Verificar definiciones y referencias contra las lecturas |
 | Mínimo 2 extras | Línea de tiempo, «Dos versiones» y Chasqui (chat de preguntas frecuentes) ya hechos | Confirmar con el profesor si cuentan como extras |
 | Reflexión escrita (800–1000 palabras + bibliografía) | Pendiente | Se entrega en Paideia, no va en la página |
@@ -40,3 +38,9 @@
 - Quechua (Runasimi, variedad Cusco-Collao): selector Español / Quechua (Runasimi) en la cabecera, el aviso y el chat. Traducidos: aviso, encuesta, menú, Chasqui (interfaz, saludos, nombres de preguntas y 4 respuestas) y un resumen del manifiesto. El resto de páginas sigue en español.
 - La traducción es un BORRADOR sin revisar: hace falta que una persona que hable quechua la revise (`data/qu.js`, `data/chasqui-qu.js`, `texto_qu` y `opciones_qu` en `data/encuesta.js`). Mientras tanto el sitio avisa «Traducción al quechua en revisión».
 - Si cambian las preguntas de la encuesta, hay que traducirlas de nuevo.
+
+## Versión 4 (5 dic)
+
+- La página Voces pasa a llamarse «Encuesta»: se quitaron las tarjetas de entrevista, testimonios y videoensayo (no se publicarán en el sitio).
+- Todo el sitio se puede ver en quechua: páginas (`data/qu-paginas.js`), línea de tiempo, menú, aviso, encuesta y todas las respuestas del Chasqui. Nombres propios, cifras, fechas, cuentas y títulos de noticias se mantienen en el original.
+- Sigue siendo un BORRADOR sin revisión de hablantes; el pie y el chat lo indican.
